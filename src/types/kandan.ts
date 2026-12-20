@@ -7,3 +7,8 @@ export interface Task  {
     status: Status,
     priority: Priority ; 
 }
+
+export interface ColumnConfig {
+    id: Status;
+    title: string;
+}

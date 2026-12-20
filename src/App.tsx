@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
+
 import { Header } from './components/Header/Header'
-import { Column } from './components/Column/Column'
+import { Board } from './components/Board/Board'
 import { mockTasks } from './data/mockTasks'
 import './App.css'
 
@@ -10,15 +11,16 @@ function App() {
   const [tasks, setTasks] = useState(mockTasks)
   const [searchValue, setSearchValue] = useState("")
 
-    const filteredTasks = () => useMemo(() => {
-      tasks.filter((task) => task.title.toLowerCase() === searchValue.toLowerCase())
+  const filteredTasks = useMemo(() => 
+      tasks.filter((task) => task.title.toLowerCase().includes(searchValue.toLowerCase()) )
 
-    }, [tasks, searchValue])
+    , [tasks, searchValue])
 
+    console.log(filteredTasks)
   return (
     <>
       <Header searchValue={searchValue} onSearchChange={setSearchValue}  />
-      <Column />
+      <Board filteredTasks={filteredTasks}/>
     </>
   )
 }
