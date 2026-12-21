@@ -1,17 +1,34 @@
-import type { Task } from "../types/kandan.ts";
+import type { Task, Status, TasksById, InitialState } from "../types/kandan.ts";
 
-export const mockTasks: Task[] = [
-  {
-    id: 1,
+export const mockTasks: TasksById = {
+  "1":{
+    id: "1",
     title: "Настроить Vite и Tailwind",
     description: "Развернуть шаблон и проверить сборку",
     status: "done",
     priority: "high",
   },
-  {
-    id: 2,
+  "2": {
+    id: "2",
     title: "Сверстать карточку задачи",
-    status: "in-progress",
+    status: "inProgress",
     priority: "medium",
   },
-];
+};
+
+
+
+ const columns : Status[] =  ['todo', 'inProgress', 'done'] ;
+
+ const columnsTaskId = {
+  todo: ['1'],
+  inProgress: ['2'],
+  done: []
+ }
+
+
+export const initialMock : InitialState = {
+  columns,
+  mockTasks,
+  columnsTaskId
+}

@@ -1,23 +1,25 @@
-import type { ColumnConfig,Task }  from "../../types/kandan"
+import type { ColumnConfig,Task, Action }  from "../../types/kandan"
 import { Column } from "./Column"
 const COLUMNS: ColumnConfig[] = [
     { id: "todo", title: "К выполнению"},
-    {id: "in-progress", title: "В процессе"},
-    {id: "done", title: "Сделано"}
+    { id: "inProgress", title: "В процессе"},
+    { id: "done", title: "Сделано"}
 ]
 
 interface BoardProps  {
     filteredTasks: Task[];
+    dispatch: React.Dispatch<Action>;
 }
-export const Board = ({filteredTasks} : BoardProps) => {
+export const Board = ({filteredTasks, dispatch} : BoardProps) => {
 
     return (
-        <div>
+        <div className="flex ">
             {COLUMNS.map((column) => (
                 <Column 
                 title={column.title} 
                 key={column.id}
                 tasks={filteredTasks.filter((task) => task.status === column.id)}
+                dispatch={dispatch}
                 />
             ))}
         </div>

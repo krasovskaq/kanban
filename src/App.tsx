@@ -1,26 +1,69 @@
 import { useState, useMemo } from 'react'
-
 import { Header } from './components/Header/Header'
 import { Board } from './components/Board/Board'
-import { mockTasks } from './data/mockTasks'
+import { initialMock } from './data/mockTasks'
+import { useReducer } from "react"
+import type { Action, InitialState, Task } from './types/kandan'
 import './App.css'
 
 
 
 function App() {
-  const [tasks, setTasks] = useState(mockTasks)
+  const [state, dispatch] = useReducer(reducer, initialMock )
+  const [tasks, setTasks] = useState(initialMock)
   const [searchValue, setSearchValue] = useState("")
+  
 
-  const filteredTasks = useMemo(() => 
-      tasks.filter((task) => task.title.toLowerCase().includes(searchValue.toLowerCase()) )
+  function reducer(state: InitialState, action: Action) : InitialState  {
+    let task = state.mockTasks[action.id];
+     let currIndex = state.columns.findIndex((col) => col === task.status);
+    switch (action.type) {
+      case ("MOVE_LEFT"):
+       
 
-    , [tasks, searchValue])
+      if (!task) return state;
+     
+
+        return {
+          ...state,
+          mockTasks: {
+            ...state.mockTasks,
+            [action.id]: { ...task, status: state.columns[currIndex - 1]}
+          }
+        };
+        break;
+        
+        case ("MOVE_RIGHT"):
+           
+            if (!task) return state;
+
+           
+            return {
+              ...state, 
+              mockTasks: {
+                ...state.mockTasks,
+                [action.id]: {...task, status: state.columns[currIndex + 1]}
+              }
+            }
+            break;
+         default:
+      return state;
+        
+    }
+  }
+  const filteredTasks = useMemo(() => {
+ 
+     return Object.values(state.mockTasks).filter((task) => task.title.toLowerCase().includes(searchValue.toLowerCase()) )
+
+  }, [state.mockTasks, searchValue]);
 
     console.log(filteredTasks)
+
+  
   return (
     <>
       <Header searchValue={searchValue} onSearchChange={setSearchValue}  />
-      <Board filteredTasks={filteredTasks}/>
+      <Board filteredTasks={filteredTasks} dispatch={dispatch}/>
     </>
   )
 }
