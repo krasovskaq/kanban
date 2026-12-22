@@ -5,7 +5,7 @@ import { initialMock } from './data/mockTasks'
 import { useReducer } from "react"
 import type { Action, InitialState, Task } from './types/kandan'
 import './App.css'
-
+import { Sidebar } from './components/Sidebar/Sidebar.js'
 
 
 function App() {
@@ -66,6 +66,7 @@ function App() {
     <>
       <Header searchValue={searchValue} onSearchChange={setSearchValue}  />
       <Board filteredTasks={filteredTasks} dispatch={dispatch}/>
+      <Sidebar></Sidebar>
     </>
   )
 }

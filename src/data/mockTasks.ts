@@ -18,7 +18,7 @@ export const mockTasks: TasksById = {
 
 
 
- const columns : Status[] =  ['todo', 'inProgress', 'done'] ;
+const columns : Status[] =  ['todo', 'inProgress', 'done'] ;
 
  const columnsTaskId = {
   todo: ['1'],
