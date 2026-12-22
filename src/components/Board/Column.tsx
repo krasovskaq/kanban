@@ -1,5 +1,5 @@
 import type { Task, Action } from "../../types/kandan"
-import { TaskCard } from "../TaskCard/TaskCard"
+import { TaskCard } from "./TaskCard"
 interface ColumnProps  {
     title: string,
     tasks: Task[]

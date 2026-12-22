@@ -11,7 +11,9 @@ export const TaskCard = ({task, dispatch} : TaskCardProps) => {
 
     return (
         <div key={task.id}>
-            <button className="cursor-pointer">Remove</button>
+            <button 
+             onClick={() => dispatch({type: "DELETE_TASK", id: task.id})}
+            className="cursor-pointer">Remove</button>
             <button className="cursor-pointer">Edit</button>
             <h3>{task.title}</h3>
             <p>{task.description}</p>

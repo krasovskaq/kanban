@@ -19,11 +19,7 @@ function App() {
      let currIndex = state.columns.findIndex((col) => col === task.status);
     switch (action.type) {
       case ("MOVE_LEFT"):
-       
-
       if (!task) return state;
-     
-
         return {
           ...state,
           mockTasks: {
@@ -32,12 +28,10 @@ function App() {
           }
         };
         break;
-        
+      
         case ("MOVE_RIGHT"):
-           
+        
             if (!task) return state;
-
-           
             return {
               ...state, 
               mockTasks: {
@@ -46,6 +40,14 @@ function App() {
               }
             }
             break;
+          case("DELETE_TASK"):
+              if (!task) return state;
+              const { [action.id]:_ , ...remainingTask} = state.mockTasks;
+
+              return {
+                ...state,
+                mockTasks: remainingTask,
+              }
          default:
       return state;
         
