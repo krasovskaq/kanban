@@ -19,7 +19,8 @@ export interface ColumnConfig {
 export type Action = {type: "ADD_TASK", title: string} |
 {type: "MOVE_LEFT", id: string} |
 {type: "MOVE_RIGHT", id:string} |
-{type: "DELETE_TASK", id: string}
+{type: "DELETE_TASK", id: string} 
+
 
 export interface InitialState  {
     columns: Status[];

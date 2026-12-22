@@ -15,8 +15,8 @@ function App() {
   
 
   function reducer(state: InitialState, action: Action) : InitialState  {
-    let task = state.mockTasks[action.id];
-     let currIndex = state.columns.findIndex((col) => col === task.status);
+    let task = state.mockTasks[action.id]  ;
+     let currIndex = state.columns.findIndex((col) => col === task.status)  ;
     switch (action.type) {
       case ("MOVE_LEFT"):
       if (!task) return state;
@@ -48,6 +48,18 @@ function App() {
                 ...state,
                 mockTasks: remainingTask,
               }
+            break;
+          case("ADD_TASK"):
+              if (!action.title) return state;
+              console.log("таск добавлен")
+              return {
+                ...state,
+                mockTasks: {
+                ...state.mockTasks,
+                ["id"]: {id: "id",title: action.title, status:"done", priority:"low"}}
+              }
+              break;
+
          default:
       return state;
         
@@ -66,7 +78,7 @@ function App() {
     <>
       <Header searchValue={searchValue} onSearchChange={setSearchValue}  />
       <Board filteredTasks={filteredTasks} dispatch={dispatch}/>
-      <Sidebar></Sidebar>
+      <Sidebar dispatch={dispatch}></Sidebar>
     </>
   )
 }

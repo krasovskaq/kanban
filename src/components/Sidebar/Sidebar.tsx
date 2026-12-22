@@ -6,13 +6,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import type { Action }  from "../../types/kandan"
 import { Calendar as CalendarIcon } from "lucide-react"
 import { Calendar } from "@/components/ui/calendar"
 import { ru } from "date-fns/locale"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { useState } from "react"
 import { format } from "date-fns"
-export const Sidebar = () => {1
+
+export const Sidebar = ({dispatch}:{dispatch: React.Dispatch<Action>}) => {
     const [date, setDate] = useState<Date | undefined>(new Date())
 
     const status = [
@@ -30,7 +32,14 @@ export const Sidebar = () => {1
  
     return (
         <div>
-            <form action="" className="flex flex-col">
+            <form action="" 
+            className="flex flex-col"  
+            onSubmit={(e) => {
+                    e.preventDefault();
+                    dispatch({type: "ADD_TASK", title:'таск'})
+                  
+                   
+                }}>
 
 
                 <label> Название задачи:
@@ -82,15 +91,13 @@ export const Sidebar = () => {1
                    <label>
                     Дедлайн:
                     <Popover>
-                        <PopoverTrigger asChild>
-                            <button
-                            type="button">
+                        <PopoverTrigger >
+                         
                                 {date ? 
                                 (format(date, "dd.MM.yyyy", { locale: ru})) : 
                                 (<span>Укажите дедлайн</span>)
                                 }
                                   <CalendarIcon />
-                            </button>
                           
                         </PopoverTrigger>
                         <PopoverContent>
@@ -104,7 +111,9 @@ export const Sidebar = () => {1
                         </PopoverContent>
                     </Popover>
                 </label>
-                <button>
+                <button 
+                type="submit"
+               >
                     Добавить задачу
                 </button>
             </form>
