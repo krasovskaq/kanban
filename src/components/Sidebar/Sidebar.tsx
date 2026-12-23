@@ -100,7 +100,6 @@ export const Sidebar = ({ dispatch, sidebarState, onClose }: SidebarProps) => {
     dispatch({ type: "ADD_TASK", payload: newTask });
 
     setFormKey((prev) => prev + 1);
-    setSidebarState(null);
   }
   return (
     <div>

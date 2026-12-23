@@ -66,7 +66,7 @@ function App() {
           ...state,
           mockTasks: remainingTask,
         };
-        break;
+
       case "ADD_TASK":
         if (!action.payload.title) return state;
         return {
@@ -76,7 +76,16 @@ function App() {
             [action.payload.id]: action.payload,
           },
         };
-        break;
+      case "EDIT_TASK":
+        if (!action.payload) return state;
+
+        return {
+          ...state,
+          mockTasks: {
+            ...state.mockTasks,
+            [action.payload.id]: action.payload,
+          },
+        };
 
       default:
         return state;

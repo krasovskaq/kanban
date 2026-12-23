@@ -27,7 +27,8 @@ export type Action =
   | { type: "ADD_TASK"; payload: Task }
   | { type: "MOVE_LEFT"; id: string }
   | { type: "MOVE_RIGHT"; id: string }
-  | { type: "DELETE_TASK"; id: string };
+  | { type: "DELETE_TASK"; id: string }
+  | { type: "EDIT_TASK"; payload: Task };
 
 export interface InitialState {
   columns: Status[];
