@@ -106,7 +106,11 @@ function App() {
         onSearchChange={setSearchValue}
         onClick={() => setSidebarState({ mode: "new" })}
       />
-      <Board filteredTasks={filteredTasks} dispatch={dispatch} />
+      <Board
+        filteredTasks={filteredTasks}
+        dispatch={dispatch}
+        onEditTask={(task) => setSidebarState({ mode: "edit", task: task })}
+      />
       <Sidebar
         dispatch={dispatch}
         sidebarState={sidebarState}

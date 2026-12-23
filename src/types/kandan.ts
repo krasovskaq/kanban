@@ -2,8 +2,11 @@ export type Status = "todo" | "inProgress" | "done";
 export type Priority = "high" | "medium" | "low";
 export type columnsTaskId = Record<Status, string[]>;
 export type TasksById = Record<string, Task>;
-export type SidebarConf = "new" | "edit" | null;
-
+export type SidebarProps = {
+  dispatch: React.Dispatch<Action>;
+  sidebarState: SidebarState;
+  onClose: () => void;
+};
 export type SidebarState =
   | null
   | { mode: "new" }
