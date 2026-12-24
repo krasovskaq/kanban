@@ -29,11 +29,17 @@ import { format, parse } from "date-fns";
 import { useState } from "react";
 
 export const Form = ({ dispatch, sidebarState, onClose }: SidebarProps) => {
-  const [formKey, setFormKey] = useState(0);
-  const [date, setDate] = useState<Date | undefined>(new Date());
   const editingTask =
     sidebarState?.mode === "edit" ? sidebarState.task : undefined;
 
+  const [formKey, setFormKey] = useState(0);
+  const [date, setDate] = useState<Date>(() => {
+    if (editingTask?.deadline) {
+      return parse(editingTask.deadline, "dd.MM.yyyy", new Date());
+    }
+    return new Date();
+  });
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const status = [
     { label: "К выполнению", value: "todo" },
     { label: "В процессе", value: "inProgress" },
@@ -70,15 +76,10 @@ export const Form = ({ dispatch, sidebarState, onClose }: SidebarProps) => {
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-
-    if (editingTask) {
-      console.log("отредактирована задача");
-      return;
-    }
     const formData = new FormData(e.currentTarget);
 
     const newTask: Task = {
-      id: crypto.randomUUID(),
+      id: editingTask ? editingTask?.id : crypto.randomUUID(),
       title: String(formData.get("title") ?? ""),
       description: String(formData.get("description")),
       status: parseStatus(formData.get("status")),
@@ -87,11 +88,25 @@ export const Form = ({ dispatch, sidebarState, onClose }: SidebarProps) => {
       deadline: String(formData.get("deadline")),
     };
 
+    if (editingTask) {
+      dispatch({ type: "EDIT_TASK", payload: newTask });
+      setFormKey((prev) => prev + 1);
+      onClose();
+      return;
+    }
+
     console.log("Элемент формы:", e.currentTarget);
     console.log("Все ключи:", [...new FormData(e.currentTarget).entries()]);
     dispatch({ type: "ADD_TASK", payload: newTask });
-
+    onClose();
     setFormKey((prev) => prev + 1);
+  }
+
+  function onSelect(newDate: Date | undefined) {
+    if (newDate) {
+      setDate(newDate);
+      setIsCalendarOpen(!isCalendarOpen);
+    }
   }
 
   return (
@@ -164,18 +179,16 @@ export const Form = ({ dispatch, sidebarState, onClose }: SidebarProps) => {
           value={date ? format(date, "dd.MM.yyyy", { locale: ru }) : ""}
         />
       </label>
-      <Popover>
+      <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
         <PopoverTrigger>
-          {editingTask?.deadline
-            ? editingTask.deadline
-            : format(date, "dd.MM.yyyy", { locale: ru })}
+          {format(date, "dd.MM.yyyy", { locale: ru })}
           <CalendarIcon />
         </PopoverTrigger>
         <PopoverContent>
           <Calendar
             mode="single"
             selected={date}
-            onSelect={setDate}
+            onSelect={(newDate) => onSelect(newDate)}
             className="rounded-lg border "
             locale={ru}
           />

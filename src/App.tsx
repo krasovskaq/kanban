@@ -78,7 +78,7 @@ function App() {
         };
       case "EDIT_TASK":
         if (!action.payload) return state;
-
+        console.log(action.payload);
         return {
           ...state,
           mockTasks: {
