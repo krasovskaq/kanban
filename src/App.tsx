@@ -12,6 +12,7 @@ function App() {
   const [tasks, setTasks] = useState(initialMock);
   const [searchValue, setSearchValue] = useState("");
   const [sidebarState, setSidebarState] = useState<SidebarState>(null);
+  const [isOpen, setIsOpen] = useState(false);
   function moveTask({
     state,
     id,
@@ -104,17 +105,27 @@ function App() {
       <Header
         searchValue={searchValue}
         onSearchChange={setSearchValue}
-        onClick={() => setSidebarState({ mode: "new" })}
+        onClick={() => {
+          setIsOpen(!isOpen);
+          setSidebarState({ mode: "new" });
+        }}
       />
       <Board
         filteredTasks={filteredTasks}
         dispatch={dispatch}
-        onEditTask={(task) => setSidebarState({ mode: "edit", task: task })}
+        onEditTask={(task) => {
+          setIsOpen(!isOpen);
+          setSidebarState({ mode: "edit", task: task });
+        }}
       />
       <Sidebar
         dispatch={dispatch}
         sidebarState={sidebarState}
-        onClose={() => setSidebarState(null)}
+        onClose={() => {
+          setIsOpen(!isOpen);
+          setSidebarState(null);
+        }}
+        isOpen={isOpen}
       ></Sidebar>
     </>
   );

@@ -6,7 +6,9 @@ export type SidebarProps = {
   dispatch: React.Dispatch<Action>;
   sidebarState: SidebarState;
   onClose: () => void;
+  isOpen?: boolean;
 };
+
 export type SidebarState =
   | null
   | { mode: "new" }
