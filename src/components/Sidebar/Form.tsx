@@ -26,11 +26,16 @@ import { ru } from "date-fns/locale";
 import type { FormEvent, SetStateAction, Dispatch } from "react";
 import { format, parse } from "date-fns";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 export const Form = ({ dispatch, sidebarState, onClose }: SidebarProps) => {
-  const editingTask =
-    sidebarState?.mode === "edit" ? sidebarState.task : undefined;
+
+  const lastSidebarRef= useRef(sidebarState);
+console.log(lastSidebarRef)
+  const isEdit = lastSidebarRef?.current?.mode === "edit" 
+
+  const activeTask = lastSidebarRef.current
+  const editingTask: Task | undefined =  activeTask?.mode === "edit" ? activeTask?.task : undefined; 
 
   const [formKey, setFormKey] = useState(0);
   const [date, setDate] = useState<Date>(() => {
@@ -39,6 +44,7 @@ export const Form = ({ dispatch, sidebarState, onClose }: SidebarProps) => {
     }
     return new Date();
   });
+ 
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const status = [
     { label: "К выполнению", value: "todo" },
@@ -79,7 +85,7 @@ export const Form = ({ dispatch, sidebarState, onClose }: SidebarProps) => {
     const formData = new FormData(e.currentTarget);
 
     const newTask: Task = {
-      id: editingTask ? editingTask?.id : crypto.randomUUID(),
+      id: editingTask ? editingTask.id : crypto.randomUUID(),
       title: String(formData.get("title") ?? ""),
       description: String(formData.get("description")),
       status: parseStatus(formData.get("status")),
@@ -196,7 +202,7 @@ export const Form = ({ dispatch, sidebarState, onClose }: SidebarProps) => {
       </Popover>
 
       <button type="submit">
-        {editingTask ? "Сохранить изменения" : "Добавить задачу"}
+        {isEdit ? "Сохранить изменения" : "Добавить задачу"}
       </button>
     </form>
   );
