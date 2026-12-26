@@ -1,86 +1,132 @@
-import { useState, useMemo } from 'react'
-import { Header } from './components/Header/Header'
-import { Board } from './components/Board/Board'
-import { initialMock } from './data/mockTasks'
-import { useReducer } from "react"
-import type { Action, InitialState, Task } from './types/kandan'
-import './App.css'
-import { Sidebar } from './components/Sidebar/Sidebar.js'
-
+import { useState, useMemo, act } from "react";
+import { Header } from "./components/Header/Header";
+import { Board } from "./components/Board/Board";
+import { initialMock, mockTasks } from "./data/mockTasks";
+import { useReducer } from "react";
+import type { Action, InitialState, SidebarState } from "./types/kandan";
+import "./App.css";
+import { Sidebar } from "./components/Sidebar/Sidebar.js";
 
 function App() {
-  const [state, dispatch] = useReducer(reducer, initialMock )
-  const [tasks, setTasks] = useState(initialMock)
-  const [searchValue, setSearchValue] = useState("")
-  
+  const [state, dispatch] = useReducer(reducer, initialMock);
+  const [tasks, setTasks] = useState(initialMock);
+  const [searchValue, setSearchValue] = useState("");
+  const [sidebarState, setSidebarState] = useState<SidebarState>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  function moveTask({
+    state,
+    id,
+    direction,
+  }: {
+    state: InitialState;
+    id: string;
+    direction: 1 | -1;
+  }): InitialState {
+    const task = state.mockTasks[id];
+        if (!task) return state;
+    const indexStatus = state.columns.findIndex((col) => col === task.status)
+    const prevStatus = state.columns[indexStatus]
+    const nextStatus = state.columns[indexStatus + direction] 
 
-  function reducer(state: InitialState, action: Action) : InitialState  {
-    let task = state.mockTasks[action.id]  ;
-     let currIndex = state.columns.findIndex((col) => col === task.status)  ;
+     return {
+          ...state,
+          mockTasks: {
+            ...state.mockTasks,
+            [task.id]: {
+             ...state.mockTasks[task.id], 
+              status: nextStatus,
+            }
+          },
+          columnsTaskId: {
+           ...state.columnsTaskId,
+           [prevStatus]:  state.columnsTaskId[prevStatus].filter((taskId) => taskId !== task.id),
+           [nextStatus]: [state.columnsTaskId[nextStatus], task.id]
+          }
+        };
+  }
+
+  function reducer(state: InitialState, action: Action): InitialState {
+
     switch (action.type) {
-      case ("MOVE_LEFT"):
-      if (!task) return state;
+      case "MOVE_LEFT":
+        return moveTask({ state, id: action.id, direction: -1 });
+
+      case "MOVE_RIGHT":
+        return moveTask({ state, id: action.id, direction: 1 });
+
+      case "DELETE_TASK":
+        if (!action.id) return state;
+        const { [action.id]: _, ...remainingTask } = state.mockTasks;
+
+        return {
+          ...state,
+          mockTasks: remainingTask,
+        };
+
+      case "ADD_TASK":
+        if (!action.payload.title) return state;
         return {
           ...state,
           mockTasks: {
             ...state.mockTasks,
-            [action.id]: { ...task, status: state.columns[currIndex - 1]}
-          }
+            [action.payload.id]: action.payload,
+          },
         };
-        break;
-      
-        case ("MOVE_RIGHT"):
-        
-            if (!task) return state;
-            return {
-              ...state, 
-              mockTasks: {
-                ...state.mockTasks,
-                [action.id]: {...task, status: state.columns[currIndex + 1]}
-              }
-            }
-            break;
-          case("DELETE_TASK"):
-              if (!task) return state;
-              const { [action.id]:_ , ...remainingTask} = state.mockTasks;
+      case "EDIT_TASK":
+        if (!action.payload) return state;
+        console.log(action.payload);
+        return {
+          ...state,
+          mockTasks: {
+            ...state.mockTasks,
+            [action.payload.id]: action.payload,
+          },
+        };
+      default:
+        return state;
 
-              return {
-                ...state,
-                mockTasks: remainingTask,
-              }
-            break;
-          case("ADD_TASK"):
-              if (!action.title) return state;
-              console.log("таск добавлен")
-              return {
-                ...state,
-                mockTasks: {
-                ...state.mockTasks,
-                ["id"]: {id: "id",title: action.title, status:"done", priority:"low"}}
-              }
-              break;
-
-         default:
-      return state;
-        
     }
   }
-  const filteredTasks = useMemo(() => {
- 
-     return Object.values(state.mockTasks).filter((task) => task.title.toLowerCase().includes(searchValue.toLowerCase()) )
 
+
+  const filteredTasks = useMemo(() => {
+    return Object.values(state.mockTasks).filter((task) =>
+      task.title.toLowerCase().includes(searchValue.toLowerCase()),
+    );
   }, [state.mockTasks, searchValue]);
 
-    console.log(filteredTasks)
+  console.log(filteredTasks);
 
-  
   return (
     <>
-      <Header searchValue={searchValue} onSearchChange={setSearchValue}  />
-      <Board filteredTasks={filteredTasks} dispatch={dispatch}/>
-      <Sidebar dispatch={dispatch}></Sidebar>
+      <Header
+        searchValue={searchValue}
+        onSearchChange={setSearchValue}
+        onClick={() => {
+          setIsOpen(!isOpen);
+          setSidebarState({ mode: "new" });
+        }}
+      />
+      <Board
+        filteredTasks={filteredTasks}
+        dispatch={dispatch}
+        onEditTask={(task) => {
+          setIsOpen(!isOpen);
+          setSidebarState({ mode: "edit", task: task });
+        }}
+      />
+      <Sidebar
+        dispatch={dispatch}
+        sidebarState={sidebarState}
+        onClose={() => {
+          setIsOpen(!isOpen);
+          setSidebarState(null);
+        }}
+        isOpen={isOpen}
+      ></Sidebar>
+
     </>
-  )
+  );
 }
 
-export default App
+export default App;
