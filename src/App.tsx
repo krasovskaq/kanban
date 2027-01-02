@@ -152,7 +152,7 @@ function App() {
       <Board
         filteredTasks={filteredTasks}
         dispatch={dispatch}
-        executors={usersById}
+        assignees={usersById}
         onEditTask={(task) => {
           setIsOpen(!isOpen);
           setSidebarState({ mode: "edit", task: task });
@@ -166,6 +166,7 @@ function App() {
           setSidebarState(null);
         }}
         isOpen={isOpen}
+        assignees={usersById}
       ></Sidebar>
     </>
   );

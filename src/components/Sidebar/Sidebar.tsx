@@ -17,6 +17,7 @@ export const Sidebar = ({
   sidebarState,
   onClose,
   isOpen,
+  assignees,
 }: SidebarProps) => {
   return (
     <div>
@@ -36,6 +37,7 @@ export const Sidebar = ({
             dispatch={dispatch}
             sidebarState={sidebarState}
             onClose={onClose}
+            assignees={assignees}
           />
         </SheetContent>
       </Sheet>

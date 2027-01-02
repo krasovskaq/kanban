@@ -28,7 +28,12 @@ import { format, parse } from "date-fns";
 
 import { useState, useRef } from "react";
 
-export const Form = ({ dispatch, sidebarState, onClose }: SidebarProps) => {
+export const Form = ({
+  dispatch,
+  sidebarState,
+  onClose,
+  assignees,
+}: SidebarProps) => {
   const lastSidebarRef = useRef(sidebarState);
   console.log(lastSidebarRef);
   const isEdit = lastSidebarRef?.current?.mode === "edit";
@@ -90,7 +95,7 @@ export const Form = ({ dispatch, sidebarState, onClose }: SidebarProps) => {
       description: String(formData.get("description")),
       status: parseStatus(formData.get("status")),
       priority: parsePriority(formData.get("priority")),
-      executor: String(formData.get("executor")),
+      assignee: String(formData.get("assignee")),
       deadline: String(formData.get("deadline")),
     };
 
@@ -163,6 +168,24 @@ export const Form = ({ dispatch, sidebarState, onClose }: SidebarProps) => {
         </SelectContent>
       </Select>
 
+      <Select
+        name="assignees"
+        defaultValue={assignees[editingTask.assignee].name}
+      >
+        <SelectTrigger className="w-[180px]">
+          <SelectValue placeholder="Исполнитель задачи" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            {Object.values(assignees).map((assignee) => (
+              <SelectItem key={assignee.id} value={assignee.name}>
+                {assignee.name}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+
       <textarea
         name="description"
         placeholder="Описание задачи"
@@ -174,7 +197,7 @@ export const Form = ({ dispatch, sidebarState, onClose }: SidebarProps) => {
         <input
           name="executor"
           placeholder="Исполнитель задачи"
-          defaultValue={editingTask?.executor ?? ""}
+          defaultValue={editingTask?.assignee ?? ""}
         />
       </label>
       <label>

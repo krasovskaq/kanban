@@ -9,6 +9,7 @@ export type SidebarProps = {
   sidebarState: SidebarState;
   onClose: () => void;
   isOpen?: boolean;
+  assignees: usersById;
 };
 
 export type SidebarState =
