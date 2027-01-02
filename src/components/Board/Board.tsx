@@ -10,13 +10,13 @@ interface BoardProps {
   filteredTasks: Task[];
   dispatch: React.Dispatch<Action>;
   onEditTask: (task: Task) => void;
-  executors: usersById;
+  assignees: usersById;
 }
 export const Board = ({
   filteredTasks,
   dispatch,
   onEditTask,
-  executors,
+  assignees,
 }: BoardProps) => {
   return (
     <div className="flex ">
@@ -27,7 +27,7 @@ export const Board = ({
           tasks={filteredTasks.filter((task) => task.status === column.id)}
           dispatch={dispatch}
           onEditTask={onEditTask}
-          executors={executors}
+          assignees={assignees}
         />
       ))}
     </div>

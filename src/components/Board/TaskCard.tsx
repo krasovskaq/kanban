@@ -5,13 +5,13 @@ interface TaskCardProps {
   task: Task;
   dispatch: React.Dispatch<Action>;
   onEditTask: (task: Task) => void;
-  executor: string;
+  assignee: string;
 }
 export const TaskCard = ({
   task,
   dispatch,
   onEditTask,
-  executor,
+  assignee,
 }: TaskCardProps) => {
   return (
     <div key={task.id}>
@@ -26,7 +26,7 @@ export const TaskCard = ({
       </button>
       <h3>{task.title}</h3>
       <p>{task.description}</p>
-      <p>{executor}</p>
+      <p>{assignee}</p>
       <div>{task.priority}</div>
       {task.status === "todo" ? (
         <button

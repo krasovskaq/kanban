@@ -5,14 +5,14 @@ interface ColumnProps {
   tasks: Task[];
   dispatch: React.Dispatch<Action>;
   onEditTask: (task: Task) => void;
-  executors: usersById;
+  assignees: usersById;
 }
 export function Column({
   title,
   tasks,
   dispatch,
   onEditTask,
-  executors,
+  assignees,
 }: ColumnProps) {
   return (
     <div className="flex flex-col">
@@ -23,7 +23,7 @@ export function Column({
             task={task}
             dispatch={dispatch}
             onEditTask={onEditTask}
-            executor={executors[task.executor].name}
+            assignee={assignees[task.assignee].name}
           />
         ))}
       </ul>

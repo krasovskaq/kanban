@@ -22,7 +22,7 @@ export interface Task {
   status: Status;
   priority: Priority;
   deadline?: string;
-  executor?: string;
+  assignee: string;
 }
 
 export interface ColumnConfig {
