@@ -13,6 +13,7 @@ export const mockTasks: TasksById = {
     description: "Развернуть шаблон и проверить сборку",
     status: "done",
     priority: "high",
+    executor: "user-1",
   },
   "2": {
     id: "2",
@@ -20,6 +21,7 @@ export const mockTasks: TasksById = {
     status: "inProgress",
     priority: "medium",
     deadline: "24.12.2026",
+    executor: "user-3",
   },
 };
 
