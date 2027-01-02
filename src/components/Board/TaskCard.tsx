@@ -1,12 +1,18 @@
-import type { Task, Action } from "../../types/kanban";
+import type { Task, Action, User } from "../../types/kanban";
 import type { Status } from "../../types/kanban";
 import { useReducer } from "react";
 interface TaskCardProps {
   task: Task;
   dispatch: React.Dispatch<Action>;
   onEditTask: (task: Task) => void;
+  executor: string;
 }
-export const TaskCard = ({ task, dispatch, onEditTask }: TaskCardProps) => {
+export const TaskCard = ({
+  task,
+  dispatch,
+  onEditTask,
+  executor,
+}: TaskCardProps) => {
   return (
     <div key={task.id}>
       <button
@@ -20,6 +26,7 @@ export const TaskCard = ({ task, dispatch, onEditTask }: TaskCardProps) => {
       </button>
       <h3>{task.title}</h3>
       <p>{task.description}</p>
+      <p>{executor}</p>
       <div>{task.priority}</div>
       {task.status === "todo" ? (
         <button

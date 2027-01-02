@@ -1,4 +1,4 @@
-import type { ColumnConfig, Task, Action } from "../../types/kandan";
+import type { ColumnConfig, Task, Action, usersById } from "../../types/kanban";
 import { Column } from "./Column";
 const COLUMNS: ColumnConfig[] = [
   { id: "todo", title: "К выполнению" },
@@ -10,8 +10,14 @@ interface BoardProps {
   filteredTasks: Task[];
   dispatch: React.Dispatch<Action>;
   onEditTask: (task: Task) => void;
+  executors: usersById;
 }
-export const Board = ({ filteredTasks, dispatch, onEditTask }: BoardProps) => {
+export const Board = ({
+  filteredTasks,
+  dispatch,
+  onEditTask,
+  executors,
+}: BoardProps) => {
   return (
     <div className="flex ">
       {COLUMNS.map((column) => (
@@ -21,6 +27,7 @@ export const Board = ({ filteredTasks, dispatch, onEditTask }: BoardProps) => {
           tasks={filteredTasks.filter((task) => task.status === column.id)}
           dispatch={dispatch}
           onEditTask={onEditTask}
+          executors={executors}
         />
       ))}
     </div>

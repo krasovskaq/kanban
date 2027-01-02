@@ -42,6 +42,11 @@ function App() {
     loadData();
   }, []);
 
+  const usersById = useMemo(() => {
+    return Object.fromEntries(users.map((user) => [user.id, user]));
+  }, [users]);
+
+  console.log(usersById);
   function moveTask({
     state,
     id,
@@ -118,10 +123,16 @@ function App() {
   }
 
   const filteredTasks = useMemo(() => {
-    return Object.values(state.mockTasks).filter((task) =>
-      task.title.toLowerCase().includes(searchValue.toLowerCase()),
-    );
-  }, [state.mockTasks, searchValue]);
+    const query = searchValue.trim().toLowerCase();
+    const allTask = Object.values(tasks);
+
+    if (!query) return allTask;
+
+    return allTask.filter((task) => {
+      const matchesTitle = task.title.toLowerCase().includes(query);
+      return matchesTitle;
+    });
+  }, [tasks, searchValue]);
 
   console.log(filteredTasks);
 
@@ -141,6 +152,7 @@ function App() {
       <Board
         filteredTasks={filteredTasks}
         dispatch={dispatch}
+        executors={usersById}
         onEditTask={(task) => {
           setIsOpen(!isOpen);
           setSidebarState({ mode: "edit", task: task });
