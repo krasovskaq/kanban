@@ -1,0 +1,10 @@
+{
+  "name": "kanban-server",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "node server.ts",
+    "dev": "node --watch server.ts"
+  }
+}

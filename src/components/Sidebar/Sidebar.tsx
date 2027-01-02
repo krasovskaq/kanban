@@ -1,5 +1,5 @@
 import {
-    Sheet,
+  Sheet,
   SheetClose,
   SheetContent,
   SheetDescription,
@@ -11,7 +11,7 @@ import {
 
 import { Form } from "./Form.tsx";
 
-import type {  SidebarProps } from "../../types/kandan";
+import type { SidebarProps } from "../../types/kanban";
 export const Sidebar = ({
   dispatch,
   sidebarState,
@@ -42,4 +42,3 @@ export const Sidebar = ({
     </div>
   );
 };
-

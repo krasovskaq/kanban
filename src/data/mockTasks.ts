@@ -1,4 +1,4 @@
-import type { Task, Status, TasksById, InitialState } from "../types/kandan.ts";
+import type { Task, Status, TasksById, InitialState } from "../types/kanban.ts";
 
 export const mockTasks: TasksById = {
   "1": {

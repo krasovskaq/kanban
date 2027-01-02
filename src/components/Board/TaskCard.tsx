@@ -1,5 +1,5 @@
-import type { Task, Action } from "../../types/kandan";
-import type { Status } from "../../types/kandan";
+import type { Task, Action } from "../../types/kanban";
+import type { Status } from "../../types/kanban";
 import { useReducer } from "react";
 interface TaskCardProps {
   task: Task;

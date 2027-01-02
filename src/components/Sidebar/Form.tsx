@@ -18,7 +18,7 @@ import type {
   Priority,
   SidebarState,
   SidebarProps,
-} from "../../types/kandan";
+} from "../../types/kanban";
 import { Calendar as CalendarIcon } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
 import { ru } from "date-fns/locale";
@@ -29,13 +29,13 @@ import { format, parse } from "date-fns";
 import { useState, useRef } from "react";
 
 export const Form = ({ dispatch, sidebarState, onClose }: SidebarProps) => {
+  const lastSidebarRef = useRef(sidebarState);
+  console.log(lastSidebarRef);
+  const isEdit = lastSidebarRef?.current?.mode === "edit";
 
-  const lastSidebarRef= useRef(sidebarState);
-console.log(lastSidebarRef)
-  const isEdit = lastSidebarRef?.current?.mode === "edit" 
-
-  const activeTask = lastSidebarRef.current
-  const editingTask: Task | undefined =  activeTask?.mode === "edit" ? activeTask?.task : undefined; 
+  const activeTask = lastSidebarRef.current;
+  const editingTask: Task | undefined =
+    activeTask?.mode === "edit" ? activeTask?.task : undefined;
 
   const [formKey, setFormKey] = useState(0);
   const [date, setDate] = useState<Date>(() => {
@@ -44,7 +44,7 @@ console.log(lastSidebarRef)
     }
     return new Date();
   });
- 
+
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const status = [
     { label: "К выполнению", value: "todo" },

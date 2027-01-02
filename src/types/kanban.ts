@@ -2,6 +2,7 @@ export type Status = "todo" | "inProgress" | "done";
 export type Priority = "high" | "medium" | "low";
 export type columnsTaskId = Record<Status, string[]>;
 export type TasksById = Record<string, Task>;
+
 export type SidebarProps = {
   dispatch: React.Dispatch<Action>;
   sidebarState: SidebarState;
@@ -35,9 +36,14 @@ export type Action =
   | { type: "DELETE_TASK"; id: string }
   | { type: "EDIT_TASK"; payload: Task };
 
-
 export interface InitialState {
   columns: Status[];
   mockTasks: TasksById;
   columnsTaskId: columnsTaskId;
 }
+
+export type User = {
+  id: string;
+  name: string;
+  role: string;
+};
