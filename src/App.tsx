@@ -3,30 +3,38 @@ import { Header } from "./components/Header/Header";
 import { Board } from "./components/Board/Board";
 import { initialMock, mockTasks } from "./data/mockTasks";
 import { useReducer } from "react";
-import type { Action, InitialState, SidebarState } from "./types/kanban";
+import type {
+  Action,
+  InitialState,
+  SidebarState,
+  Task,
+  User,
+} from "./types/kanban";
 import "./App.css";
 import { Sidebar } from "./components/Sidebar/Sidebar.js";
 
 function App() {
   const [state, dispatch] = useReducer(reducer, initialMock);
-  const [tasks, setTasks] = useState(initialMock);
-  const [users, setUsers] = useState([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [users, setUsers] = useState<User[]>([]);
   const [searchValue, setSearchValue] = useState("");
   const [sidebarState, setSidebarState] = useState<SidebarState>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     async function loadData() {
       try {
-        const [taskRes, usersRes] = await Promise.all([
+        const [tasksRes, usersRes] = await Promise.all([
           fetch("/api/tasks"),
           fetch("/api/users"),
         ]);
 
-        const tasksData = await taskRes.json();
+        const tasksData = await tasksRes.json();
         const usersData = await usersRes.json();
-
+        setTasks(tasksData);
         setUsers(usersData);
+        setIsLoading(false);
       } catch (err) {
         console.error("Ошибка загрузки данных:", err);
       }
@@ -34,7 +42,6 @@ function App() {
     loadData();
   }, []);
 
-  console.log(users);
   function moveTask({
     state,
     id,
@@ -118,6 +125,9 @@ function App() {
 
   console.log(filteredTasks);
 
+  if (isLoading) {
+    return <h1> Loading... </h1>;
+  }
   return (
     <>
       <Header
